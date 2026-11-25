@@ -55,6 +55,9 @@ RUN install-php-extensions \
     && apt-get update \
     && apt-get install -y --no-install-recommends \
         tini gosu netcat-openbsd sqlite3 unzip vim-tiny git \
+    # a project folder bind-mounted at /app in development belongs to the
+    # host's user, not www-data, and git refuses to work in it without this
+    && git config --system --add safe.directory /app \
     # clear the apt cache
     && rm -rf /var/lib/apt/lists/* /var/cache/debconf/templates* /var/log/dpkg.log /var/log/apt/term.log /var/cache/debconf/config.dat \
     # install composer
