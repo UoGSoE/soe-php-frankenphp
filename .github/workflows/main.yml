@@ -18,7 +18,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        version: ["8.2", "8.3", "8.4", "8.5"]
+        version: ["8.2", "8.3", "8.4", "8.5", "8.6"]
         arch: ["amd64", "arm64"]
         include:
           - arch: amd64
@@ -57,7 +57,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        version: ["8.2", "8.3", "8.4", "8.5"]
+        version: ["8.2", "8.3", "8.4", "8.5", "8.6"]
     runs-on: ubuntu-latest
     steps:
       - name: Set up Docker Buildx
