@@ -28,8 +28,11 @@ jobs:
           # phpredis 6.3.0 does not compile against php 8.6; the 8.6 fixes
           # are only in the 6.4.0 release candidates so far.  Drop this once
           # 6.4.0 is out and the Dockerfile's PHP_REDIS_VERSION is bumped.
+          # pcov 1.0.12 does not compile against php 8.6 either, and the fix
+          # (krakjoe/pcov#134) is merged but not released, so 8.6 skips pcov.
           - version: "8.6"
             redis: "6.4.0RC3"
+            skip_pcov: true
     runs-on: ${{ matrix.runner }}
     steps:
       - name: Checkout
@@ -51,6 +54,7 @@ jobs:
           build-args: |
             PHP_VERSION=${{ matrix.version }}
             ${{ matrix.redis && format('PHP_REDIS_VERSION={0}', matrix.redis) || '' }}
+            ${{ matrix.skip_pcov && 'PCOV_VERSION=' || '' }}
           tags: |
             uogsoe/soe-php-frankenphp:${{ matrix.version }}-${{ matrix.arch }}
 

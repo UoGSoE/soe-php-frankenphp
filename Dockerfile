@@ -50,7 +50,10 @@ RUN install-php-extensions \
     # pcov (code coverage) is compiled in but left switched off, so it costs
     # production nothing.  an app's dev or ci stage turns it on, as root, with
     #   RUN docker-php-ext-enable pcov
-    && IPE_DONT_ENABLE=1 install-php-extensions pcov-${PCOV_VERSION} \
+    # an empty PCOV_VERSION leaves it out (the workflow does this for php 8.6)
+    && if [ -n "${PCOV_VERSION}" ]; then \
+        IPE_DONT_ENABLE=1 install-php-extensions pcov-${PCOV_VERSION}; \
+    fi \
     # and some OS tools we use in app start scripts and for debugging
     && apt-get update \
     && apt-get install -y --no-install-recommends \

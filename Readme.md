@@ -43,6 +43,8 @@ RUN docker-php-ext-enable pcov
 USER www-data
 ```
 
+The 8.6 image has no pcov yet, as no pcov release builds against PHP 8.6. An 8.6 app must leave out the `docker-php-ext-enable pcov` step, including the one in the standard bothy `dev.Dockerfile`.
+
 If an app needs extra extensions, install them in the app's own Dockerfile with `install-php-extensions` and pin the versions.
 
 ## Building locally
