@@ -25,6 +25,11 @@ jobs:
             runner: ubuntu-latest
           - arch: arm64
             runner: ubuntu-24.04-arm
+          # phpredis 6.3.0 does not compile against php 8.6; the 8.6 fixes
+          # are only in the 6.4.0 release candidates so far.  Drop this once
+          # 6.4.0 is out and the Dockerfile's PHP_REDIS_VERSION is bumped.
+          - version: "8.6"
+            redis: "6.4.0RC3"
     runs-on: ${{ matrix.runner }}
     steps:
       - name: Checkout
@@ -45,6 +50,7 @@ jobs:
           push: true
           build-args: |
             PHP_VERSION=${{ matrix.version }}
+            ${{ matrix.redis && format('PHP_REDIS_VERSION={0}', matrix.redis) || '' }}
           tags: |
             uogsoe/soe-php-frankenphp:${{ matrix.version }}-${{ matrix.arch }}
 
